@@ -46,6 +46,7 @@
 | [35-permission-design-practice](35-permission-design-practice/) | 企业级权限中心实战：RBAC 五表 / 动态路由菜单 / 规则化五级数据权限 / 越权防护(IDOR) / 操作审计与登录日志 | Vue 3 + Element Plus | 8080 | 5173 |
 | [37-traceable-logging-practice](37-traceable-logging-practice/) | 日志优雅可追溯实战：traceId 全链路穿透（@Async/CompletableFuture/定时任务/模拟MQ） / Logback 分时分天切割 / 级别分文件 / 落盘脱敏 / 线程池进度可视化 | Vue 3 + Element Plus | 8080 | 5173 |
 | [38-production-hardening-practice](38-production-hardening-practice/) | 生产级 Spring Boot 加固实战：Spring Security + JWT + 令牌黑名单 / Bucket4j 限流 / CORS 白名单 / JSON 日志与 traceId / Actuator + Prometheus / Testcontainers / 审计落库与备份 | Vue 3 + Element Plus | 8080 | 5173 |
+| [39-delay-queue-practice](39-delay-queue-practice/) | 生产级延迟队列实战：Redis ZSET + Lua 原子抢单 / @Scheduled 消费 / 库表补偿扫描 / 优雅停机与在途排空 / 状态机幂等 | Vue 3 + Element Plus | 8080 | 5173 |
 
 > 第 26 章起部分项目升级为全家桶栈：Sa-Token JWT 无状态登录 + Knife4j 文档 + Element Plus + Pinia + Axios 拦截器（见各项目 README）。
 
