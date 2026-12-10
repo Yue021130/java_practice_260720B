@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.exp.mapper.OrderMapper">
+
+    <!-- 批量插入：测试数据生成用；生产大表导出不走这条 -->
+    <insert id="insertBatch">
+        INSERT INTO biz_order (order_no, username, amount, status, create_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.orderNo}, #{item.username}, #{item.amount}, #{item.status}, #{item.createTime})
+        </foreach>
+    </insert>
+
+</mapper>
