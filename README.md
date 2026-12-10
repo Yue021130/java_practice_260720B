@@ -50,6 +50,7 @@
 | [40-task-alert-monitor-practice](40-task-alert-monitor-practice/) | 定时任务监控与告警实战：执行次数与耗时统计 / 成功率与连续失败判定 / 告警通道接口化（企微 + 邮件） / 冷却去重 / 告警落库追溯 | Vue 3 + Element Plus | 8080 | 5173 |
 | [41-websocket-progress-practice](41-websocket-progress-practice/) | 批量任务进度 WebSocket 推送实战：STOMP 主题广播 / 握手令牌鉴权 / 进度快照补偿 / 停机广播与任务排空 / 实时进度条 | Vue 3 + Element Plus | 8080 | 5173 |
 | [42-distributed-scheduler-practice](42-distributed-scheduler-practice/) | 分布式定时任务实战：Redis 租约锁 / 动态 Cron 改库即生效 / 持锁执行 / 租约到期故障转移 / 任务运行日志 | Vue 3 + Element Plus | 8080 | 5173 |
+| [43-streaming-export-practice](43-streaming-export-practice/) | 千万级数据导出优化实战：全量加载与分页与游标流式三方式对照 / MyBatis Cursor / CSV 流式写出 / 内存峰值观测 | Vue 3 + Element Plus | 8080 | 5173 |
 
 > 第 26 章起部分项目升级为全家桶栈：Sa-Token JWT 无状态登录 + Knife4j 文档 + Element Plus + Pinia + Axios 拦截器（见各项目 README）。
 
