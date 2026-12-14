@@ -52,6 +52,7 @@
 | [42-distributed-scheduler-practice](42-distributed-scheduler-practice/) | 分布式定时任务实战：Redis 租约锁 / 动态 Cron 改库即生效 / 持锁执行 / 租约到期故障转移 / 任务运行日志 | Vue 3 + Element Plus | 8080 | 5173 |
 | [43-streaming-export-practice](43-streaming-export-practice/) | 千万级数据导出优化实战：全量加载与分页与游标流式三方式对照 / MyBatis Cursor / CSV 流式写出 / 内存峰值观测 | Vue 3 + Element Plus | 8080 | 5173 |
 | [44-event-transaction-practice](44-event-transaction-practice/) | Spring 事件异步化与事务边界实战：六组合监听器行为矩阵 / 同步监听异常回滚陷阱 / @Async 异常兜底 / @TransactionalEventListener | Vue 3 + Element Plus | 8080 | 5173 |
+| [45-optimistic-pessimistic-lock-practice](45-optimistic-pessimistic-lock-practice/) | 乐观锁 vs 悲观锁实战：无锁丢失更新实证 / MyBatis-Plus @Version 限次退避重试 / SELECT FOR UPDATE 行锁 / ABA 问题剖析 | Vue 3 + Element Plus | 8080 | 5173 |
 
 > 第 26 章起部分项目升级为全家桶栈：Sa-Token JWT 无状态登录 + Knife4j 文档 + Element Plus + Pinia + Axios 拦截器（见各项目 README）。
 
