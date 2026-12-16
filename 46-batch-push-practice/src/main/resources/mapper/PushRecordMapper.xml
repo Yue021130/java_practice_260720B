@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.bps.mapper.PushRecordMapper">
+
+    <!-- 批量落结果：500/批，防逐条插入放大 -->
+    <insert id="insertBatch">
+        INSERT INTO push_record (task_id, user_id, title, success, message, create_time)
+        VALUES
+        <foreach collection="list" item="r" separator=",">
+            (#{r.taskId}, #{r.userId}, #{r.title}, #{r.success}, #{r.message}, #{r.createTime})
+        </foreach>
+    </insert>
+
+</mapper>
