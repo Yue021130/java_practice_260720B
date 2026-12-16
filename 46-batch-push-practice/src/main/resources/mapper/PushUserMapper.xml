@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.bps.mapper.PushUserMapper">
+
+    <!-- 范围分片查询：主键区间扫描，无深分页问题 -->
+    <select id="selectShard" resultType="com.example.bps.entity.PushUser">
+        SELECT id, username, channel, create_time
+        FROM push_user
+        WHERE id BETWEEN #{fromId} AND #{toId}
+        ORDER BY id
+    </select>
+
+    <select id="minId" resultType="java.lang.Long">
+        SELECT MIN(id) FROM push_user
+    </select>
+
+    <select id="maxId" resultType="java.lang.Long">
+        SELECT MAX(id) FROM push_user
+    </select>
+
+    <insert id="insertBatch">
+        INSERT INTO push_user (username, channel, create_time)
+        VALUES
+        <foreach collection="list" item="u" separator=",">
+            (#{u.username}, #{u.channel}, #{u.createTime})
+        </foreach>
+    </insert>
+
+</mapper>
