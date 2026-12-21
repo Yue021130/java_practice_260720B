@@ -55,6 +55,7 @@
 | [45-optimistic-pessimistic-lock-practice](45-optimistic-pessimistic-lock-practice/) | 乐观锁 vs 悲观锁实战：无锁丢失更新实证 / MyBatis-Plus @Version 限次退避重试 / SELECT FOR UPDATE 行锁 / ABA 问题剖析 | Vue 3 + Element Plus | 8080 | 5173 |
 | [46-batch-push-practice](46-batch-push-practice/) | 批量消息推送优化实战：主键范围分片 / 有界线程池背压 / 逐片加载内存控制 / 零依赖限速器 / 推送记录批量落库 | Vue 3 + Element Plus | 8080 | 5173 |
 | [47-logical-delete-practice](47-logical-delete-practice/) | MyBatis-Plus 逻辑删除避坑实战：唯一索引冲突 / 手写 SQL 绕过自动过滤 / 回收站恢复 / 时间戳删除法正反对照 | Vue 3 + Element Plus | 8080 | 5173 |
+| [48-two-level-cache-practice](48-two-level-cache-practice/) | Redis + Caffeine 二级缓存生产版：淘汰驱动热冷分层 / pub/sub 失效广播 / 热度 TopN 预热 / 命中率与广播统计监控 | Vue 3 + Element Plus | 8080 | 5173 |
 
 > 第 26 章起部分项目升级为全家桶栈：Sa-Token JWT 无状态登录 + Knife4j 文档 + Element Plus + Pinia + Axios 拦截器（见各项目 README）。
 
