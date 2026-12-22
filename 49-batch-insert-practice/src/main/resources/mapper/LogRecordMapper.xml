@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.bip.mapper.LogRecordMapper">
+
+    <!-- FOREACH 方式：一条 SQL 多值 INSERT；段大小由 InsertSegmenter 控制（max_allowed_packet 余量） -->
+    <insert id="insertBatch">
+        INSERT INTO log_record (content, create_time)
+        VALUES
+        <foreach collection="list" item="r" separator=",">
+            (#{r.content}, #{r.createTime})
+        </foreach>
+    </insert>
+
+</mapper>
