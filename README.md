@@ -57,6 +57,7 @@
 | [47-logical-delete-practice](47-logical-delete-practice/) | MyBatis-Plus 逻辑删除避坑实战：唯一索引冲突 / 手写 SQL 绕过自动过滤 / 回收站恢复 / 时间戳删除法正反对照 | Vue 3 + Element Plus | 8080 | 5173 |
 | [48-two-level-cache-practice](48-two-level-cache-practice/) | Redis + Caffeine 二级缓存生产版：淘汰驱动热冷分层 / pub/sub 失效广播 / 热度 TopN 预热 / 命中率与广播统计监控 | Vue 3 + Element Plus | 8080 | 5173 |
 | [49-batch-insert-practice](49-batch-insert-practice/) | 批量插入与更新最佳实践实战：循环逐条与 foreach 与 JDBC batchUpdate 三方式对比 / rewriteBatchedStatements 参数 / 分批提交切分 | Vue 3 + Element Plus | 8080 | 5173 |
+| [50-json-logging-practice](50-json-logging-practice/) | 结构化 JSON 日志实战：LoggingEventCompositeJsonEncoder 字段级配方 / StructuredArguments 业务字段 / MDC 与异常栈输出 / 模拟 ELK 按字段检索 | Vue 3 + Element Plus | 8080 | 5173 |
 
 > 第 26 章起部分项目升级为全家桶栈：Sa-Token JWT 无状态登录 + Knife4j 文档 + Element Plus + Pinia + Axios 拦截器（见各项目 README）。
 
