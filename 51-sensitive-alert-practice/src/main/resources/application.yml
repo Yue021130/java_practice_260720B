@@ -1,0 +1,44 @@
+server:
+  port: 8080
+  shutdown: graceful        # 优雅停机：等在途请求（含进行中的导出）完成
+
+spring:
+  datasource:
+    # MySQL 8.0；建库建表语句见 docs/sql/schema.sql
+    # 【本章核心参数】rewriteBatchedStatements=true：JDBC batch 才会被驱动重写成多值 INSERT 一次发送；
+    # 默认 false 时 batch 逐条发送，跟 LOOP 一样慢——「开了 batch 还是慢」的经典原因
+    url: jdbc:mysql://localhost:3306/sal_db?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&rewriteBatchedStatements=true
+    username: root
+    # 按本机 MySQL 实际 root 密码修改
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  lifecycle:
+    timeout-per-shutdown-phase: 30s   # 大导出耗时长，停机预算放宽
+
+# Sa-Token 配置
+sa-token:
+  token-name: Authorization
+  timeout: 86400
+  is-concurrent: true
+  is-log: false
+  is-read-header: true
+  jwt-secret-key: sal-secret-key-2026# JWT 签名密钥（生产环境务必改为复杂随机串并放入配置中心）
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 告警通道配置（不配置也能跑：通道 disabled，告警记录仍落 alert_record 表）
+alert:
+  wecom:
+    webhook: ${WECOM_WEBHOOK:}
+  dingtalk:
+    webhook: ${DINGTALK_WEBHOOK:}
+    at-mobiles: ${DINGTALK_AT_MOBILES:}   # 被@人手机号，逗号分隔
