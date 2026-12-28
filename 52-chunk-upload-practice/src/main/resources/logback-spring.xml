@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  第50章日志配置：默认文本（本地可读）；structured profile 输出 JSON（ELK 友好）。
+
+  双 encoder 取舍（八股）：
+  - LogstashEncoder：全量字段开箱即用（含 @version/host 等），适合快速接入；
+  - LoggingEventCompositeJsonEncoder（本章主角）：字段级配方——只输出你声明的字段，
+    字段名/格式完全可控，适合有日志规范要求的团队。
+-->
+<configuration>
+
+    <property name="TEXT_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [%X{traceId:-}] %logger{36} - %msg%n"/>
+
+    <!-- 默认（dev）：文本格式 -->
+    <springProfile name="!structured">
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>${TEXT_PATTERN}</pattern>
+            </encoder>
+        </appender>
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+    </springProfile>
+
+    <!-- structured：JSON 一行一条 + 同步写文件（供日志检索接口读取，模拟 ELK 采集） -->
+    <springProfile name="structured">
+        <appender name="JSON_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>logs/app.json</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+                <fileNamePattern>logs/app-%d{yyyy-MM-dd}.json</fileNamePattern>
+                <maxHistory>3</maxHistory>
+            </rollingPolicy>
+            <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+                <providers>
+                    <timestamp/>
+                    <logLevel/>
+                    <loggerName/>
+                    <threadName/>
+                    <message/>
+                    <!-- MDC 字段：traceId/userId 由 MDC 写入，自动成为 JSON 字段 -->
+                    <mdc/>
+                    <!-- 业务字段：StructuredArguments.keyValue 写入 -->
+                    <arguments/>
+                    <!-- 多行异常栈：序列化为单个 stack_trace 字段，不炸 JSON 结构 -->
+                    <stackTrace/>
+                </providers>
+            </encoder>
+        </appender>
+        <root level="INFO">
+            <appender-ref ref="JSON_FILE"/>
+        </root>
+    </springProfile>
+</configuration>
