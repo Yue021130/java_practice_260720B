@@ -60,6 +60,7 @@
 | [50-json-logging-practice](50-json-logging-practice/) | 结构化 JSON 日志实战：LoggingEventCompositeJsonEncoder 字段级配方 / StructuredArguments 业务字段 / MDC 与异常栈输出 / 模拟 ELK 按字段检索 | Vue 3 + Element Plus | 8080 | 5173 |
 | [51-sensitive-alert-practice](51-sensitive-alert-practice/) | 敏感操作与日志异常实时告警实战：自定义 Logback Appender 推送 ERROR 日志 / 钉钉与企微双通道 / @SensitiveOp 切面 / 冷却限频 / 告警落库 | Vue 3 + Element Plus | 8080 | 5173 |
 | [52-chunk-upload-practice](52-chunk-upload-practice/) | 大文件分片上传与断点续传实战：分片 init/chunk/complete 协议 / 秒传去重 / 幂等分片上传 / NIO FileChannel 合并与 SHA-256 校验 / 前端增量 SHA-256 并发分片 | Vue 3 + Element Plus | 8080 | 5173 |
+| [53-async-orchestration-practice](53-async-orchestration-practice/) | 异步任务编排实战：CompletableFuture 并行编排 / 关键与非关键任务分级 / Saga 逆序补偿 / 超时控制 / 下单发券积分通知案例 | Vue 3 + Element Plus | 8080 | 5173 |
 
 > 第 26 章起部分项目升级为全家桶栈：Sa-Token JWT 无状态登录 + Knife4j 文档 + Element Plus + Pinia + Axios 拦截器（见各项目 README）。
 
