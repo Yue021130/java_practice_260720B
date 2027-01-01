@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  第54章日志配置：每行日志自带身份标签（MDC 多字段）。
+  pattern 与 LogContextFilter 的 MDC 字段一一对应：
+  traceId | userId | clientIp | requestPath | method | logger | message
+-->
+<configuration>
+
+    <property name="PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] [%X{traceId:-}] [%X{userId:-}] [%X{clientIp:-}] [%X{requestPath:-}] [%X{method:-}] %logger{36} - %msg%n"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${PATTERN}</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+</configuration>
