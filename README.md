@@ -61,6 +61,7 @@
 | [51-sensitive-alert-practice](51-sensitive-alert-practice/) | 敏感操作与日志异常实时告警实战：自定义 Logback Appender 推送 ERROR 日志 / 钉钉与企微双通道 / @SensitiveOp 切面 / 冷却限频 / 告警落库 | Vue 3 + Element Plus | 8080 | 5173 |
 | [52-chunk-upload-practice](52-chunk-upload-practice/) | 大文件分片上传与断点续传实战：分片 init/chunk/complete 协议 / 秒传去重 / 幂等分片上传 / NIO FileChannel 合并与 SHA-256 校验 / 前端增量 SHA-256 并发分片 | Vue 3 + Element Plus | 8080 | 5173 |
 | [53-async-orchestration-practice](53-async-orchestration-practice/) | 异步任务编排实战：CompletableFuture 并行编排 / 关键与非关键任务分级 / Saga 逆序补偿 / 超时控制 / 下单发券积分通知案例 | Vue 3 + Element Plus | 8080 | 5173 |
+| [54-log-context-practice](54-log-context-practice/) | 统一日志上下文实战：MDC 五字段身份标签（traceId/用户ID/IP/请求路径/方法） / 认证后注入时机控制 / 线程池透传 / 出口清理防串号 | Vue 3 + Element Plus | 8080 | 5173 |
 
 > 第 26 章起部分项目升级为全家桶栈：Sa-Token JWT 无状态登录 + Knife4j 文档 + Element Plus + Pinia + Axios 拦截器（见各项目 README）。
 
