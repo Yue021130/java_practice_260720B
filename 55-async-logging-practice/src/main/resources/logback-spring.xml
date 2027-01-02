@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  第55章日志配置：双 profile 对照实验。
+
+  sync（默认）：同步写文件——业务线程上直接 IO，高并发下锁竞争+IO 阻塞拖垮吞吐。
+  async（-Dspring.profiles.active=async）：AsyncAppender 包一层——业务线程只入队，
+  写盘由后台线程承担。
+-->
+<configuration>
+
+    <property name="PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"/>
+
+    <!-- 同步模式：业务线程直接写文件 -->
+    <springProfile name="!async">
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder><pattern>${PATTERN}</pattern></encoder>
+        </appender>
+        <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>logs/app.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+                <fileNamePattern>logs/app-%d{yyyy-MM-dd}.log</fileNamePattern>
+            </rollingPolicy>
+            <encoder><pattern>${PATTERN}</pattern></encoder>
+        </appender>
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+            <appender-ref ref="FILE"/>
+        </root>
+    </springProfile>
+
+    <!-- 异步模式：AsyncAppender 包装——业务线程只入队，后台线程写盘 -->
+    <springProfile name="async">
+        <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>logs/app-async.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+                <fileNamePattern>logs/app-async-%d{yyyy-MM-dd}.log</fileNamePattern>
+            </rollingPolicy>
+            <encoder><pattern>${PATTERN}</pattern></encoder>
+        </appender>
+        <appender name="ASYNC" class="ch.qos.logback.classic.AsyncAppender">
+            <!-- 队列容量：越大缓冲越强，但内存占用与丢弃延迟越高 -->
+            <queueSize>2048</queueSize>
+            <!-- 丢弃阈值：队列容量达到 80% 时丢弃 TRACE/DEBUG/INFO，只留 WARN/ERROR
+                 保关键日志。0 = 不丢弃（满了按 neverBlock 策略处理） -->
+            <discardingThreshold>0</discardingThreshold>
+            <!-- 队列满时是否阻塞调用线程：true = 不阻塞，直接丢弃（保业务）；
+                 false = 阻塞（保日志）——生产选 true -->
+            <neverBlock>true</neverBlock>
+            <appender-ref ref="FILE"/>
+        </appender>
+        <root level="INFO">
+            <appender-ref ref="ASYNC"/>
+        </root>
+    </springProfile>
+</configuration>
